@@ -28,6 +28,8 @@ The first three steps are in [`pipeline/`](pipeline/build_counts.py), and their 
 
 ## A problem worth fixing
 
+The team's 2023 paper named a risk: the tool might give similar results whatever the user picked. The rebuild tests for that, and the risk was real.
+
 The course version compared raw counts. On this data, that method put the same small D.C. neighborhood in the top three for 52% of Chicago. Neighborhoods with few places of any kind sit close to everything when you measure distance between counts.
 
 Comparing shares instead of counts takes size out of the question:
@@ -44,7 +46,7 @@ The split-half test randomly divides each neighborhood's places in two, then che
 
 - The place data is from April 2023, and each MapQuest search returned at most 500 results. Counts are a sample, not a census.
 - "Similar" means a similar mix of places. It says nothing about cost, safety, transit or how a neighborhood feels.
-- No one has checked the matches with people who know both cities. That would be the best next test.
+- The rebuilt method hasn't been checked with people who know both cities. The team did ask people who had lived in both about the 2023 version, and one match they highlighted, Wicker Park with the U Street Corridor, is also the top match here.
 - A few neighborhoods have under 50 places in the data. The app flags them when it recommends one.
 
 ## Tests
@@ -56,6 +58,8 @@ npm --prefix frontend test
 ```
 
 ## Credits
+
+Neighborhood boundaries come from [Click That Hood](https://github.com/codeforgermany/click_that_hood). Place data came from the MapQuest Search API.
 
 This began as a group project for CSE 6242 (Data and Visual Analytics) at Georgia Tech in spring 2023, by Erik Centeno, Richard Chomko, Zachary Cox, Noah Sarkey and Harry Schuster. The [original repository](https://github.com/ecenteno7/neighborhoodvizandrec) has the full history. That version also weighted places by rideshare and taxi drop-offs at different times of day, using Chicago (2022) and D.C. (2021) trip data that isn't included here.
 
