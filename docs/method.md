@@ -12,7 +12,7 @@ When the user picks activities, those types are multiplied by 3 and each neighbo
 
 The course team tried extra weight on preferences and dropped it, because it made the tool too much like searching for "best restaurants" in the target city. Here the weight is optional and mild. Across every Chicago neighborhood and every single activity, picking one keeps 89% of the original top-three matches on average, so the neighborhood itself still drives the result.
 
-All 197 place types found in both cities are used, including everyday ones like banks and dentists. They help describe whether an area is residential, commercial or industrial. Only 61 leisure and shopping types are offered as choices in the app.
+All 197 place types found in both cities are used, including everyday ones like banks and dentists. They help describe whether an area is residential, commercial or industrial. Only 62 leisure and shopping types are offered as choices in the app.
 
 ## Evaluation
 
