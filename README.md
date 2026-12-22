@@ -73,8 +73,8 @@ Neighborhood boundaries come from [Click That Hood](https://github.com/codeforge
 
 This began as a group project for CSE 6242 (Data and Visual Analytics) at Georgia Tech in spring 2023, by Erik Centeno, Richard Chomko, Zachary Cox, Noah Sarkey and Harry Schuster. The [original repository](https://github.com/ecenteno7/neighborhoodvizandrec) has the full history. That version also weighted places by rideshare and taxi drop-offs at different times of day, using Chicago (2022) and D.C. (2021) trip data that isn't included here.
 
-The team's final paper says all five members contributed a similar amount of effort. It doesn't list individual roles, so the next paragraph is based on the original repository's commit history.
+The team's final paper says all five members contributed a similar amount of effort. It doesn't list individual roles, so the next paragraph is based on the original repository's commit history, the project plan and Richard's own account.
 
-**Richard Chomko** wrote the original place-data pipeline: the MapQuest collection, the duplicate removal, the matching of places to neighborhood boundaries, and the category counts this app runs on.
+**Richard Chomko** wrote the original place-data pipeline: the MapQuest collection, the duplicate removal, the matching of places to neighborhood boundaries, and the category counts this app runs on. Richard also worked on the team's D3 visualization and user preference survey.
 
 In December 2026, Richard rebuilt the project with Claude Code so that it runs without outside services. The rebuild has a new matching method, evaluation, interface and tests.
