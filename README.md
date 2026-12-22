@@ -1,70 +1,64 @@
-# Getting Started with Create React App
+# Neighborhood Matcher
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Pick a Chicago neighborhood you like, and this app finds the parts of Washington, D.C. that feel most like it. It compares the mix of places in each neighborhood, such as cafes, parks and bookstores, across 98 Chicago and 34 D.C. neighborhoods.
 
-## Available Scripts
+![Wicker Park matched with U Street Corridor, Adams Morgan and Georgetown](docs/screenshot.png)
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+You need Python 3.11+ and Node 22. There are no API keys or databases to set up.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+pip install -r requirements.txt
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m backend.app          # then open http://localhost:5000
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+On a Mac, AirPlay may already be using port 5000. If so, run `PORT=8000 python -m backend.app`.
 
-### `npm test`
+## How it works
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Collect.** Search the MapQuest API around the center of every neighborhood.
+2. **Locate.** Remove duplicate results, then use the neighborhood boundaries to work out which one each place is in. This leaves about 44,000 labeled places.
+3. **Count.** Tally the places in each neighborhood by type.
+4. **Match.** Compare the *share* of each type between neighborhoods. Types the user cares about count three times as much.
 
-### `npm run build`
+The first three steps are in [`pipeline/`](pipeline/build_counts.py), and their output is saved in `data/`. The matching is in [`backend/recommender.py`](backend/recommender.py). Flask serves it as a JSON API, and the React frontend draws the maps with D3.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## A problem worth fixing
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The course version compared raw counts. On this data, that method put the same small D.C. neighborhood in the top three for 52% of Chicago. Neighborhoods with few places of any kind sit close to everything when you measure distance between counts.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Comparing shares instead of counts takes size out of the question:
 
-### `npm run eject`
+| | Raw counts | Share of places | Chance |
+|---|---|---|---|
+| Chicago neighborhoods given the same top-three D.C. pick (lower is better) | 52% | **32%** | |
+| Split-half test, Chicago (higher is better) | 13% | **34%** | 1% |
+| Split-half test, D.C. (higher is better) | 10% | **55%** | 3% |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The split-half test randomly divides each neighborhood's places in two, then checks whether one half can find its other half. Run `python -m backend.evaluate` to reproduce the table. [docs/method.md](docs/method.md) has the details.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Limits
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- The place data is from April 2023, and each MapQuest search returned at most 500 results. Counts are a sample, not a census.
+- "Similar" means a similar mix of places. It says nothing about cost, safety, transit or how a neighborhood feels.
+- No one has checked the matches with people who know both cities. That would be the best next test.
+- A few neighborhoods have under 50 places in the data. The app flags them when it recommends one.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Tests
 
-## Learn More
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+npm --prefix frontend test
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Credits
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+This began as a group project for CSE 6242 (Data and Visual Analytics) at Georgia Tech in spring 2023, by Erik Centeno, Richard Chomko, Zachary Cox, Noah Sarkey and Harry Schuster. The [original repository](https://github.com/ecenteno7/neighborhoodvizandrec) has the full history. That version also weighted places by rideshare and taxi drop-offs at different times of day, using Chicago (2022) and D.C. (2021) trip data that isn't included here.
 
-### Code Splitting
+**Richard Chomko** wrote the original place-data pipeline: the MapQuest collection, the duplicate removal, the matching of places to neighborhood boundaries, and the category counts this app runs on.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+In December 2026, Richard rebuilt the project with Claude Code so that it runs without outside services. The rebuild has a new matching method, evaluation, interface and tests.
