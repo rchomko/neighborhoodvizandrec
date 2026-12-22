@@ -57,6 +57,16 @@ python -m pytest
 npm --prefix frontend test
 ```
 
+## The 2023 version
+
+These screenshots are from the team's final paper. They show the course app, not the rebuilt one above. You picked a neighborhood, activities and a time of day, and it highlighted three D.C. neighborhoods.
+
+| Choosing a neighborhood | Results |
+|---|---|
+| ![2023 app: a form with Wicker Park, gyms, cafes and morning selected, beside a map of Chicago](docs/2023/input.png) | ![2023 app: a pie chart for Columbia Heights beside a map of D.C. with three neighborhoods highlighted](docs/2023/results.png) |
+
+The team's [project poster](docs/2023/poster.jpg) covers the data, method and experiments from 2023.
+
 ## Credits
 
 Neighborhood boundaries come from [Click That Hood](https://github.com/codeforgermany/click_that_hood). Place data came from the MapQuest Search API.
