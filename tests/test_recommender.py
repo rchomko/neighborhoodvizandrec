@@ -53,3 +53,8 @@ def test_unknown_input_is_rejected(model):
         model.recommend("Gotham")
     with pytest.raises(ValueError, match="Unknown activities"):
         model.recommend("Loop", ["Jousting"])
+
+
+def test_offered_activities_have_enough_places_in_both_cities(model):
+    for city in (model.source, model.target):
+        assert (city[model.activities].sum() >= 5).all()

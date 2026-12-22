@@ -10,9 +10,9 @@ It is 1 when the two mixes are identical and 0 when they have no types in common
 
 When the user picks activities, those types are multiplied by 3 and each neighborhood is rescaled to unit length before comparing. The factor of 3 is a judgment call.
 
-The course team tried extra weight on preferences and dropped it, because it made the tool too much like searching for "best restaurants" in the target city. Here the weight is optional and mild. Across every Chicago neighborhood and every single activity, picking one keeps 89% of the original top-three matches on average, so the neighborhood itself still drives the result.
+The course team tried extra weight on preferences and dropped it, because it made the tool too much like searching for "best restaurants" in the target city. Here the weight is optional and mild. Across every Chicago neighborhood and every single activity, picking one keeps 85% of the original top-three matches on average, so the neighborhood itself still drives the result.
 
-All 197 place types found in both cities are used, including everyday ones like banks and dentists. They help describe whether an area is residential, commercial or industrial. Only 62 leisure and shopping types are offered as choices in the app.
+All 197 place types found in both cities are used, including everyday ones like banks and dentists. They help describe whether an area is residential, commercial or industrial. Only 43 leisure and shopping types are offered as choices in the app. Types with fewer than five places in either city are left out, because they can't guide a match. "Tourist Attractions" is one of them: the D.C. data has almost none.
 
 ## Evaluation
 
